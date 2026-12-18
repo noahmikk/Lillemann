@@ -1,6 +1,8 @@
 #include "I2C.h"
 static uint16_t motorpos = 0; 
 static uint32_t time = 0; 
+static int32_t filteredspeed = 0; 
+static int16_t rounds = 0; 
 
 void I2C_Arduino_init(uint32_t clockspeed) {
     Wire.begin(); 
@@ -63,5 +65,19 @@ uint8_t AS5600_readStatus(void) {
 
 void AS5600_update_rounds(void){
     uint16_t current_angle = AS5600_readRaw(); 
-    int16_t dif = current_angle - motorpos
+    float dif = AS5600degRatio*(current_angle - motorpos);
+    if (dif > 180) {
+        rounds -= 1; 
+    }
+    if (!dif < 180) {
+        rounds += 1; 
+    }  
+
+    uint16_t timedif = time - micros();
+    filteredspeed = filteredspeed + 0.67*(dif/timedif - filteredspeed);
+    motorpos = current_angle; 
+    time = micros(); 
 }
+
+
+
