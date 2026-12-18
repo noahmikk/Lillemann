@@ -1,21 +1,39 @@
-#include <I2C.h>
+#include "I2C.h"
+static uint16_t motorpos = 0; 
+static uint32_t time = 0; 
 
-void I2C_Arduino_init(void) {
+void I2C_Arduino_init(uint32_t clockspeed) {
     Wire.begin(); 
-    Wire.setClock(100000); 
+    Wire.setClock(clockspeed); 
 } 
 
-void AS5600_sendAdress(uint8_t message){
-    Wire.beginTransmission(0x36); 
+bool AS5600_sendAdress(uint8_t message){
+    Wire.beginTransmission(AS5600_ADDR); 
     Wire.write(message); 
-    Wire.endTransmission(false); 
+    bool value = Wire.endTransmission();
+    return !value; 
+}
+
+bool AS5600_init(void){
+    bool test1 = AS5600_sendAdress(static_cast<uint8_t>(AS5600_RAWREG)); 
+    bool test2 = false; 
+    uint8_t status = AS5600_readStatus(); 
+    if ( (status & (1<<5)) && !(status & (1<<4)) && !(status & (1<<3)) ){
+        test2 = true; 
+    }
+    return test1 && test2; 
 }
 
 uint16_t AS5600_readRaw(void){
-    AS5600_sendAdress(static_cast<uint8_t>(0x0C)); 
-    uint8_t num_of_bytes = Wire.requestFrom(0x36, 2); 
+    bool check = AS5600_sendAdress(static_cast<uint8_t>(AS5600_RAWREG)); 
     
-    if (num_of_bytes != 2){
+    if (!check) {
+        return 0xFFFF; 
+    }  
+    
+    uint8_t num_of_bytes = Wire.requestFrom(AS5600_ADDR, 2); 
+    
+    if (num_of_bytes != 2) {
         return 0xFFFF; 
     }
     
@@ -26,4 +44,24 @@ uint16_t AS5600_readRaw(void){
     return full_byte; 
 }
 
+uint8_t AS5600_readStatus(void) {
+    bool check = AS5600_sendAdress(static_cast<uint8_t>(AS5600_REGSTATUS));
+    
+    if (!check) {
+        return 0x00; 
+    } 
 
+    uint8_t num_of_bytes = Wire.requestFrom(0x36, 1); 
+
+    if (num_of_bytes != 1) {
+        return 0x00; 
+    }
+
+    uint8_t full_byte = Wire.read(); 
+    return full_byte; 
+}
+
+void AS5600_update_rounds(void){
+    uint16_t current_angle = AS5600_readRaw(); 
+    int16_t dif = current_angle - motorpos
+}

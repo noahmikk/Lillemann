@@ -10,6 +10,7 @@
             "includePath": [
                 "/home/noamik2004/Lillemann/Lillemann/nano/include",
                 "/home/noamik2004/Lillemann/Lillemann/nano/src",
+                "/home/noamik2004/.platformio/packages/framework-arduinoespressif32/libraries/Wire/src",
                 "/home/noamik2004/.platformio/packages/framework-arduinoespressif32/cores/esp32",
                 "/home/noamik2004/.platformio/packages/framework-arduinoespressif32-esp32s3-libs/qio_opi/include",
                 "/home/noamik2004/.platformio/packages/framework-arduinoespressif32-esp32s3-libs/include/esp_libc/platform_include",
@@ -501,7 +502,6 @@
                 "/home/noamik2004/.platformio/packages/framework-arduinoespressif32/libraries/WebServer/src",
                 "/home/noamik2004/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src",
                 "/home/noamik2004/.platformio/packages/framework-arduinoespressif32/libraries/WiFiProv/src",
-                "/home/noamik2004/.platformio/packages/framework-arduinoespressif32/libraries/Wire/src",
                 "/home/noamik2004/.platformio/packages/framework-arduinoespressif32/libraries/Zigbee/src",
                 ""
             ],
@@ -510,6 +510,7 @@
                 "path": [
                     "/home/noamik2004/Lillemann/Lillemann/nano/include",
                     "/home/noamik2004/Lillemann/Lillemann/nano/src",
+                    "/home/noamik2004/.platformio/packages/framework-arduinoespressif32/libraries/Wire/src",
                     "/home/noamik2004/.platformio/packages/framework-arduinoespressif32/cores/esp32",
                     "/home/noamik2004/.platformio/packages/framework-arduinoespressif32-esp32s3-libs/qio_opi/include",
                     "/home/noamik2004/.platformio/packages/framework-arduinoespressif32-esp32s3-libs/include/esp_libc/platform_include",
@@ -1001,7 +1002,6 @@
                     "/home/noamik2004/.platformio/packages/framework-arduinoespressif32/libraries/WebServer/src",
                     "/home/noamik2004/.platformio/packages/framework-arduinoespressif32/libraries/WiFi/src",
                     "/home/noamik2004/.platformio/packages/framework-arduinoespressif32/libraries/WiFiProv/src",
-                    "/home/noamik2004/.platformio/packages/framework-arduinoespressif32/libraries/Wire/src",
                     "/home/noamik2004/.platformio/packages/framework-arduinoespressif32/libraries/Zigbee/src",
                     ""
                 ]
